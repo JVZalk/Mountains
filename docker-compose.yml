@@ -1,0 +1,58 @@
+
+services:
+  # --- Serviço do Banco de Dados ---
+  db:
+    image: postgres:15-alpine # Imagem oficial do Postgres.
+    restart: always # Sempre reinicia o contêiner se ele parar.
+    environment:
+      - POSTGRES_USER=myuser
+      - POSTGRES_PASSWORD=mypassword
+      - POSTGRES_DB=mydb
+    ports:
+      # Mapeia a porta 5432 do contêiner para a 5432 da nossa máquina.
+      - "5432:5432"
+    volumes:
+      # Usa um "named volume" para persistir os dados do banco.
+      # Essencial para não perder dados ao reiniciar o ambiente.
+      - postgres-data:/var/lib/postgresql/data
+
+  # --- Serviço do Backend ---
+  backend:
+    build:
+      context: . # O contexto de build é a raiz do projeto.
+      dockerfile: backend/Dockerfile # Aponta para o Dockerfile do backend.
+    working_dir: /app/backend
+    restart: always
+    ports:
+      - "3000:3000"
+      - "5555:5555" 
+    environment:
+      # A URL do banco aponta para o nome do serviço 'db'.
+      - DATABASE_URL=postgresql://myuser:mypassword@db:5432/mydb
+    volumes:
+      # "Bind Mount": Espelha nosso código local para dentro do contêiner.
+      # Isso permite o hot-reloading (recarregamento automático) durante o desenvolvimento.
+      - ./backend:/app/backend
+      # Um volume anônimo para não sobrescrever o node_modules de dentro do contêiner.
+      - /app/backend/node_modules
+    depends_on:
+      - db # Garante que o serviço 'db' inicie antes do 'backend'.
+    command: npm run dev
+
+  # --- Serviço do Frontend ---
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: always
+    ports:
+      # A porta principal do Vite.
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+
+# --- Declaração dos Volumes Nomeados ---
+# Aqui declaramos formalmente o volume que o serviço 'db' utiliza.
+volumes:
+  postgres-data:

@@ -1,0 +1,17 @@
+# .dockerignore
+
+# Ignora todas as pastas node_modules do host.
+# O Docker vai instalar as dependências dentro do contêiner.
+node_modules
+*/node_modules
+
+# Ignora arquivos de log e ambiente do host.
+.env
+*.log
+
+# Ignora o diretório do Git.
+.git
+
+# Ignora os diretórios de build do host.
+dist
+*/dist
