@@ -1,15 +1,49 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
-generator client {
-  provider = "prisma-client-js"
-  output   = "../generated/prisma"
-}
+// backend/prisma/schema.prisma
 
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  // Localização do cliente gerado
+  output   = "../node_modules/.prisma/client"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String   // Armazenaremos o hash da senha
+  createdAt DateTime @default(now())
+
+  ascents Ascent[]
+}
+
+model Mountain {
+  id         String @id @default(uuid())
+  name       String @unique
+  altitude   Int    // Em metros
+  country    String
+  state      String
+  difficulty String // Ex: "Iniciante", "Intermediária", "Avançada"
+
+  ascents Ascent[]
+}
+
+model Ascent {
+  id          String    @id @default(uuid())
+  date        DateTime
+  notes       String?   @db.Text // Usar o tipo Text para anotações longas
+  weather     String?
+  createdAt   DateTime  @default(now())
+
+  userId      String
+  mountainId  String
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mountain    Mountain @relation(fields: [mountainId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, mountainId, date])
 }
