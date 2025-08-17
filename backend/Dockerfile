@@ -16,6 +16,9 @@ COPY backend/package*.json ./backend/
 # Instala TODAS as dependências (incluindo devDependencies) usando a configuração de workspaces.
 RUN npm install
 
+COPY ./backend/prisma ./backend/prisma
+RUN npx prisma generate --schema=./backend/prisma/schema.prisma
+
 # Copia o restante do código-fonte do backend para o contêiner.
 COPY ./backend ./backend
 

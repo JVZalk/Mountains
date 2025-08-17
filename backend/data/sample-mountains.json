@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Monte Roraima",
+    "altitude": 2734,
+    "country": "Brasil/Venezuela/Guiana",
+    "state": "Roraima",
+    "difficulty": "Intermediária"
+  },
+  {
+    "name": "Pico da Neblina",
+    "altitude": 2994,
+    "country": "Brasil",
+    "state": "Amazonas",
+    "difficulty": "Avançada"
+  },
+  {
+    "name": "Pico da Bandeira",
+    "altitude": 2892,
+    "country": "Brasil",
+    "state": "Minas Gerais/Espírito Santo",
+    "difficulty": "Intermediária"
+  },
+  {
+    "name": "Pedra da Mina",
+    "altitude": 2798,
+    "country": "Brasil",
+    "state": "São Paulo/Minas Gerais",
+    "difficulty": "Intermediária"
+  },
+  {
+    "name": "Pico das Agulhas Negras",
+    "altitude": 2791,
+    "country": "Brasil",
+    "state": "Rio de Janeiro/Minas Gerais",
+    "difficulty": "Avançada"
+  }
+]

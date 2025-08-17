@@ -8,7 +8,7 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
   // Localização do cliente gerado
-  output   = "../node_modules/.prisma/client"
+  // output   = "../node_modules/.prisma/client"
 }
 
 model User {
