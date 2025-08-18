@@ -22,12 +22,51 @@ model User {
 }
 
 model Mountain {
-  id         String @id @default(uuid())
-  name       String @unique
-  altitude   Int    // Em metros
-  country    String
-  state      String
-  difficulty String // Ex: "Iniciante", "Intermediária", "Avançada"
+  id              String  @id @default(uuid())
+  name            String  @unique
+  altitude        Int     // Em metros
+  country         String
+  state           String
+  difficulty      String  // Ex: "Iniciante", "Intermediária", "Avançada", "Extrema"
+  
+  // Informações detalhadas
+  description     String  @db.Text // Descrição completa da montanha
+  shortDescription String @db.Text // Descrição curta para cards
+  uiaaGrade       String? // Grau de dificuldade UIAA (I-VI)
+  ydsGrade        String? // Grau YDS para escaladas técnicas
+  
+  // Época e condições
+  bestSeason      String? // Melhor época para escalar
+  climbingDuration String? // Duração típica da escalada
+  weatherConditions String? @db.Text // Condições climáticas típicas
+  
+  // Logística
+  logistics       String? @db.Text // Como chegar, permissões necessárias
+  basecamp        String? // Localização do campo base
+  accommodation   String? @db.Text // Opções de hospedagem
+  permits         Boolean @default(false) // Necessita permissão especial
+  
+  // Aspectos culturais e históricos
+  culture         String? @db.Text // Significado cultural
+  firstAscent     String? // Primeira ascensão (ano e escaladores)
+  historicalFacts String? @db.Text // Fatos históricos interessantes
+  
+  // Características físicas
+  rockType        String? // Tipo de rocha
+  prominence      Int?    // Proeminência em metros
+  isolation       Float?  // Isolamento em km
+  
+  // Coordenadas geográficas
+  latitude        Float?
+  longitude       Float?
+  
+  // URLs e recursos
+  imageUrl        String? // URL da imagem principal
+  mapUrl          String? // URL do mapa/topo
+  
+  // Metadados
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 
   ascents Ascent[]
 }
